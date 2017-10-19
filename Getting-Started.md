@@ -12,6 +12,14 @@ The build (via Visual Studio 2017) produces a single managed assembly, DotNetCas
 
 In addition to adding a dependency, the CAS integration must be configured via the web.config file. See the [Integration Instructions](#integration-instructions) below for details.
 
+## Debugging
+
+If you are consuming the release DLL's or the NuGet packages, you may want to at some point debug and step into the .NET CAS Client code while debugging your own application.   Traditionally this is accomplished through the use of symbols packages and integrating with a Symbol Source server.  This however does not play well with portable class libraries and is also a not-so-nice experience for the developer to wire things up.
+
+The .NET CAS Client is instead using [SourceLink](https://github.com/ctaggart/SourceLink) to accomplish the same task.  We have only tested this with Visual Studio 2017.  Please reference the [SourceLink](https://github.com/ctaggart/SourceLink) page to learn how to configure your Visual Studio 2017 instance to utilize SourceLink debugging.
+
+After you have configured your Visual Studio to use SourceLink you can then start debugging your application (with the DotNetCasClient NuGet package installed) and be able to step into the actual .NET CAS Client code!
+
 ## Integration Instructions
 
 The .NET CAS client integrates with ASP.NET applications by customizing the application web.config file. The client is implemented as an ASP.NET IHttpModule, CasAuthenticationModule, that provides hooks into the ASP.NET request/response pipeline through lifecycle events. This provides a familiar configuration path for client integration, including the following:
