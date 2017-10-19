@@ -20,6 +20,8 @@ The .NET CAS Client is instead using [SourceLink](https://github.com/ctaggart/So
 
 After you have configured your Visual Studio to use SourceLink you can then start debugging your application (with the DotNetCasClient NuGet package installed) and be able to step into the actual .NET CAS Client code!
 
+_Please Note:_ Whatever computer you are running Visual Studio on, while debugging our code, must be connected to the Internet and also be able to reach this repository on GitHub.  See the SourceLink documentation if you want to know more about how SourceLink itself works and why this is necessary.
+
 ## Integration Instructions
 
 The .NET CAS client integrates with ASP.NET applications by customizing the application web.config file. The client is implemented as an ASP.NET IHttpModule, CasAuthenticationModule, that provides hooks into the ASP.NET request/response pipeline through lifecycle events. This provides a familiar configuration path for client integration, including the following:
