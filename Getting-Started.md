@@ -12,7 +12,7 @@ The build (via Visual Studio 2017) produces a single managed assembly, DotNetCas
 
 In addition to adding a dependency, the CAS integration must be configured via the web.config file. See the [Integration Instructions](#integration-instructions) below for details.
 
-## Debugging
+## Debugging Our Code from Within Your Own Application
 
 If you are consuming the release DLL's or the NuGet packages, you may want to at some point debug and step into the .NET CAS Client code while debugging your own application.   Traditionally this is accomplished through the use of symbols packages and integrating with a Symbol Source server.  This however does not play well with portable class libraries and is also a not-so-nice experience for the developer to wire things up.
 
